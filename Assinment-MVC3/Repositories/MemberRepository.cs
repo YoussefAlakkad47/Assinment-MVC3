@@ -4,26 +4,18 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Assinment_MVC3.Repositories
 {
-    public class MemberRepository : IMemberRepository
+    public class MemberRepository : GenericRepository<Member>, IMemberRepository
     {
-        private readonly GymDbContext _dbContext;
-
-        public MemberRepository(GymDbContext dbContext)
+        public MemberRepository(GymDbContext dbContext) : base(dbContext)
         {
-            _dbContext = dbContext;
         }
 
-        public Task<List<Member>> GetAllAsync()
+        public override Task<List<Member>> GetAllAsync()
         {
             return _dbContext.Members
                 .AsNoTracking()
                 .OrderBy(member => member.Name)
                 .ToListAsync();
-        }
-
-        public Task<Member?> GetByIdAsync(int id)
-        {
-            return _dbContext.Members.FirstOrDefaultAsync(member => member.Id == id);
         }
 
         public Task<Member?> GetDetailsAsync(int id)
@@ -54,21 +46,6 @@ namespace Assinment_MVC3.Repositories
                 membership.MemberId == memberId &&
                 membership.StartDate <= now &&
                 membership.EndDate > now);
-        }
-
-        public void Add(Member member)
-        {
-            _dbContext.Members.Add(member);
-        }
-
-        public void Remove(Member member)
-        {
-            _dbContext.Members.Remove(member);
-        }
-
-        public Task SaveChangesAsync()
-        {
-            return _dbContext.SaveChangesAsync();
         }
     }
 }

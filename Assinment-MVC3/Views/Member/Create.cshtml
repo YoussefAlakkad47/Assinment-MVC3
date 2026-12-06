@@ -9,7 +9,7 @@
     <p class="page-sub">Register a new member. You can give them a membership right after.</p>
 </div>
 
-<form asp-action="Create" method="post" class="card-r form-card form-wide">
+<form asp-action="Create" method="post" enctype="multipart/form-data" class="card-r form-card form-wide">
     <div asp-validation-summary="ModelOnly"></div>
 
     <div class="form-block">
@@ -72,6 +72,16 @@
                 <input asp-for="City" class="input-r" />
                 <span asp-validation-for="City"></span>
             </div>
+        </div>
+    </div>
+
+    <div class="form-block">
+        <h2>Photo</h2>
+        <p class="block-note">JPG or PNG, up to 5 MB.</p>
+        <div class="field">
+            <label asp-for="PhotoFile"></label>
+            <input asp-for="PhotoFile" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" class="input-r" />
+            <span asp-validation-for="PhotoFile"></span>
         </div>
     </div>
 

@@ -50,7 +50,14 @@
                     <tr data-search="@member.Name @member.Email @member.Phone">
                         <td>
                             <div class="person">
-                                <span class="avatar"><i class="bi bi-person"></i></span>
+                                @if (string.IsNullOrEmpty(member.Photo))
+                                {
+                                    <span class="avatar"><i class="bi bi-person"></i></span>
+                                }
+                                else
+                                {
+                                    <img class="avatar photo" src="@Url.Action("Picture", new { name = member.Photo })" alt="" />
+                                }
                                 <div>
                                     <a class="name-link" asp-action="Details" asp-route-id="@member.Id">@member.Name</a>
                                     <div class="muted">@member.Email</div>

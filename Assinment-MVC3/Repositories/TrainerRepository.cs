@@ -4,26 +4,18 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Assinment_MVC3.Repositories
 {
-    public class TrainerRepository : ITrainerRepository
+    public class TrainerRepository : GenericRepository<Trainer>, ITrainerRepository
     {
-        private readonly GymDbContext _dbContext;
-
-        public TrainerRepository(GymDbContext dbContext)
+        public TrainerRepository(GymDbContext dbContext) : base(dbContext)
         {
-            _dbContext = dbContext;
         }
 
-        public Task<List<Trainer>> GetAllAsync()
+        public override Task<List<Trainer>> GetAllAsync()
         {
             return _dbContext.Trainers
                 .AsNoTracking()
                 .OrderBy(trainer => trainer.Name)
                 .ToListAsync();
-        }
-
-        public Task<Trainer?> GetByIdAsync(int id)
-        {
-            return _dbContext.Trainers.FirstOrDefaultAsync(trainer => trainer.Id == id);
         }
 
         public Task<Trainer?> GetReadOnlyAsync(int id)
@@ -48,21 +40,6 @@ namespace Assinment_MVC3.Repositories
         public Task<bool> HasSessionsAsync(int trainerId)
         {
             return _dbContext.Sessions.AnyAsync(session => session.TrainerId == trainerId);
-        }
-
-        public void Add(Trainer trainer)
-        {
-            _dbContext.Trainers.Add(trainer);
-        }
-
-        public void Remove(Trainer trainer)
-        {
-            _dbContext.Trainers.Remove(trainer);
-        }
-
-        public Task SaveChangesAsync()
-        {
-            return _dbContext.SaveChangesAsync();
         }
     }
 }

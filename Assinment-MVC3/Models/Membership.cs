@@ -1,9 +1,7 @@
 namespace Assinment_MVC3.Models
 {
-    public class Membership
+    public class Membership : BaseEntity
     {
-        public int Id { get; set; }
-
         public DateTime StartDate { get; set; }
 
         public DateTime EndDate { get; set; }

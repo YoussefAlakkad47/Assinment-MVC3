@@ -1059,3 +1059,147 @@ textarea.input-r {
 select.input-r {
     appearance: auto;
 }
+
+img.avatar.photo {
+    object-fit: cover;
+    padding: 0;
+}
+
+.badge-warn {
+    background: #fff4e5;
+    color: #b86e00;
+}
+
+.badge-info {
+    background: #e7efff;
+    color: #2f5bd3;
+}
+
+.badge-r .bi-circle-fill {
+    font-size: 8px;
+    margin-right: 4px;
+}
+
+.time-left strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.meter {
+    width: 92px;
+    height: 4px;
+    border-radius: 99px;
+    background: #e7ebf3;
+    overflow: hidden;
+}
+
+.meter span {
+    display: block;
+    height: 100%;
+    background: #c5d0e6;
+}
+
+.pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pill {
+    border: 1px solid #e4e7ee;
+    background: #fff;
+    border-radius: 999px;
+    padding: 8px 12px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: #5c6780;
+    cursor: pointer;
+}
+
+.pill.on {
+    background: #253968;
+    border-color: #253968;
+    color: #fff;
+}
+
+.session-toolbar {
+    margin-bottom: 14px;
+}
+
+.session-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.session-list [hidden] {
+    display: none;
+}
+
+.session-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0;
+}
+
+.session-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.session-main h2 {
+    margin: 0 0 6px;
+    font-size: 16px;
+    color: #1d2b4f;
+}
+
+.session-line {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.date-badge {
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
+    background: #f4f6fb;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    text-align: center;
+    flex: 0 0 auto;
+}
+
+.date-badge strong {
+    display: block;
+    font-size: 22px;
+    line-height: 1;
+    color: #253968;
+}
+
+.date-badge span {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8b95a8;
+}
+
+.date-badge.ongoing {
+    background: #fff4e5;
+}
+
+.date-badge.lg {
+    width: 76px;
+    height: 76px;
+}
+
+@media (max-width: 860px) {
+    .session-card {
+        flex-wrap: wrap;
+    }
+}

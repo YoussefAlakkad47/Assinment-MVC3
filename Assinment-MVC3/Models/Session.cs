@@ -1,9 +1,7 @@
 namespace Assinment_MVC3.Models
 {
-    public class Session
+    public class Session : BaseEntity
     {
-        public int Id { get; set; }
-
         public string Description { get; set; } = null!;
 
         public int Capacity { get; set; }

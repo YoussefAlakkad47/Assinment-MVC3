@@ -1,9 +1,7 @@
 namespace Assinment_MVC3.Models
 {
-    public class Trainer
+    public class Trainer : BaseEntity
     {
-        public int Id { get; set; }
-
         public string Name { get; set; } = null!;
 
         public string Email { get; set; } = null!;

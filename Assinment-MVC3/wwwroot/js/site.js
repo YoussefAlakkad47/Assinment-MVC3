@@ -45,4 +45,46 @@
             count.textContent = `${visible} ${visible === 1 ? noun : `${noun}s`}`;
         });
     });
+
+    document.querySelectorAll("[data-filter-search]").forEach((input) => {
+        const list = document.querySelector(input.getAttribute("data-filter-search") || "");
+        if (!list) {
+            return;
+        }
+
+        input.addEventListener("input", () => {
+            const query = input.value.trim().toLowerCase();
+            list.querySelectorAll("[data-search]").forEach((item) => {
+                const haystack = (item.getAttribute("data-search") || "").toLowerCase();
+                item.hidden = !haystack.includes(query);
+            });
+        });
+    });
+
+    document.querySelectorAll("[data-session-search]").forEach((input) => {
+        const list = document.querySelector(input.getAttribute("data-session-search") || "");
+        const pills = document.querySelector("[data-status-pills]");
+        if (!list) {
+            return;
+        }
+
+        const apply = () => {
+            const query = input.value.trim().toLowerCase();
+            const status = pills?.querySelector(".pill.on")?.getAttribute("data-status") || "all";
+            list.querySelectorAll("[data-session]").forEach((item) => {
+                const haystack = (item.getAttribute("data-search") || "").toLowerCase();
+                const statusOk = status === "all" || item.getAttribute("data-status") === status;
+                item.hidden = !(statusOk && haystack.includes(query));
+            });
+        };
+
+        input.addEventListener("input", apply);
+        pills?.querySelectorAll(".pill").forEach((pill) => {
+            pill.addEventListener("click", () => {
+                pills.querySelectorAll(".pill").forEach((item) => item.classList.remove("on"));
+                pill.classList.add("on");
+                apply();
+            });
+        });
+    });
 })();

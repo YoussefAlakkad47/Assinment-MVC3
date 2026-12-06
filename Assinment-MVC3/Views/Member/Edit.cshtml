@@ -9,7 +9,7 @@
     <p class="page-sub">Update contact details for <strong>@Model.Name</strong>. The name can't be changed.</p>
 </div>
 
-<form asp-action="Edit" method="post" class="card-r form-card form-wide">
+<form asp-action="Edit" method="post" enctype="multipart/form-data" class="card-r form-card form-wide">
     <div asp-validation-summary="ModelOnly"></div>
 
     <div class="form-block">
@@ -30,6 +30,21 @@
                 <input asp-for="Phone" class="input-r" />
                 <span asp-validation-for="Phone"></span>
             </div>
+        </div>
+    </div>
+
+    <div class="form-block">
+        <h2>Photo</h2>
+        <p class="block-note">JPG or PNG, up to 5 MB. Leave it empty to keep the current photo.</p>
+        <input type="hidden" asp-for="ExistingPhoto" />
+        @if (!string.IsNullOrEmpty(Model.ExistingPhoto))
+        {
+            <img class="avatar lg photo" src="@Url.Action("Picture", "Member", new { name = Model.ExistingPhoto })" alt="" />
+        }
+        <div class="field" style="margin-top:12px">
+            <label asp-for="PhotoFile"></label>
+            <input asp-for="PhotoFile" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" class="input-r" />
+            <span asp-validation-for="PhotoFile"></span>
         </div>
     </div>
 

@@ -8,7 +8,14 @@
 
 <div class="card-r profile-card">
     <div class="person">
-        <span class="avatar lg"><i class="bi bi-person"></i></span>
+        @if (string.IsNullOrEmpty(Model.Photo))
+        {
+            <span class="avatar lg"><i class="bi bi-person"></i></span>
+        }
+        else
+        {
+            <img class="avatar lg photo" src="@Url.Action("Picture", new { name = Model.Photo })" alt="" />
+        }
         <div>
             <h1 class="profile-name">@Model.Name</h1>
             @if (Model.MembershipStatus == "Active")

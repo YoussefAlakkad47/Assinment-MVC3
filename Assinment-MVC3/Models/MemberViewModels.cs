@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Http;
 
 namespace Assinment_MVC3.Models
 {
@@ -13,6 +14,8 @@ namespace Assinment_MVC3.Models
         public string Phone { get; set; } = string.Empty;
 
         public string Gender { get; set; } = string.Empty;
+
+        public string? Photo { get; set; }
     }
 
     public class MemberDetailsViewModel : MemberViewModel
@@ -72,6 +75,9 @@ namespace Assinment_MVC3.Models
         [StringLength(50, MinimumLength = 1)]
         public string City { get; set; } = string.Empty;
 
+        [Display(Name = "Photo")]
+        public IFormFile? PhotoFile { get; set; }
+
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
             if (DateOfBirth is null)
@@ -115,6 +121,11 @@ namespace Assinment_MVC3.Models
         [RegularExpression(@"^[A-Za-z0-9 ]+$", ErrorMessage = "Letters, numbers and spaces only.")]
         [StringLength(50, MinimumLength = 1)]
         public string City { get; set; } = string.Empty;
+
+        public string? ExistingPhoto { get; set; }
+
+        [Display(Name = "Photo")]
+        public IFormFile? PhotoFile { get; set; }
     }
 
     public class DeleteMemberViewModel
@@ -126,5 +137,7 @@ namespace Assinment_MVC3.Models
         public string Email { get; set; } = string.Empty;
 
         public string? PlanName { get; set; }
+
+        public string? Photo { get; set; }
     }
 }

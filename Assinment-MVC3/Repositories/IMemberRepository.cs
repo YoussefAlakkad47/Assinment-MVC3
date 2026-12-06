@@ -2,12 +2,8 @@ using Assinment_MVC3.Models;
 
 namespace Assinment_MVC3.Repositories
 {
-    public interface IMemberRepository
+    public interface IMemberRepository : IGenericRepository<Member>
     {
-        Task<List<Member>> GetAllAsync();
-
-        Task<Member?> GetByIdAsync(int id);
-
         Task<Member?> GetDetailsAsync(int id);
 
         Task<bool> EmailExistsAsync(string email, int? excludeId = null);
@@ -15,11 +11,5 @@ namespace Assinment_MVC3.Repositories
         Task<bool> PhoneExistsAsync(string phone, int? excludeId = null);
 
         Task<bool> HasActiveMembershipAsync(int memberId);
-
-        void Add(Member member);
-
-        void Remove(Member member);
-
-        Task SaveChangesAsync();
     }
 }

@@ -7,10 +7,12 @@ namespace Assinment_MVC3.Controllers
     public class MemberController : Controller
     {
         private readonly IMemberService _members;
+        private readonly IAttachmentService _attachments;
 
-        public MemberController(IMemberService members)
+        public MemberController(IMemberService members, IAttachmentService attachments)
         {
             _members = members;
+            _attachments = attachments;
         }
 
         public async Task<IActionResult> Index()
@@ -33,6 +35,17 @@ namespace Assinment_MVC3.Controllers
             }
 
             return View(member);
+        }
+
+        public IActionResult Picture(string name)
+        {
+            var file = _attachments.GetFile(name, AttachmentFolders.Members);
+            if (file is null)
+            {
+                return NotFound();
+            }
+
+            return File(file.Value.Stream, file.Value.ContentType);
         }
 
         public IActionResult Create()

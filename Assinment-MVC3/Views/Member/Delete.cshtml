@@ -12,7 +12,14 @@
     <p class="page-sub">This can't be undone.</p>
 
     <div class="confirm-person">
-        <span class="avatar"><i class="bi bi-person"></i></span>
+        @if (string.IsNullOrEmpty(Model.Photo))
+        {
+            <span class="avatar"><i class="bi bi-person"></i></span>
+        }
+        else
+        {
+            <img class="avatar photo" src="@Url.Action("Picture", new { name = Model.Photo })" alt="" />
+        }
         <div>
             <strong>@Model.Name</strong>
             <span>@(string.IsNullOrEmpty(Model.PlanName) ? Model.Email : $"{Model.PlanName} · {Model.Email}")</span>
