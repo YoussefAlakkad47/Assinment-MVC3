@@ -1,15 +1,18 @@
 using Assinment_MVC3.Models;
 using Assinment_MVC3.Repositories;
+using AutoMapper;
 
 namespace Assinment_MVC3.Services
 {
     public class PlanService : IPlanService
     {
         private readonly IPlanRepository _plans;
+        private readonly IMapper _mapper;
 
-        public PlanService(IPlanRepository plans)
+        public PlanService(IPlanRepository plans, IMapper mapper)
         {
             _plans = plans;
+            _mapper = mapper;
         }
 
         public async Task<IReadOnlyList<Plan>> GetAllAsync()
@@ -31,7 +34,7 @@ namespace Assinment_MVC3.Services
                 return PlanEditResult.Fail(blocked);
             }
 
-            return PlanEditResult.Ok(ToForm(plan));
+            return PlanEditResult.Ok(_mapper.Map<UpdatePlanViewModel>(plan));
         }
 
         public async Task<PlanCommandResult> UpdateAsync(int id, UpdatePlanViewModel model)
@@ -48,9 +51,7 @@ namespace Assinment_MVC3.Services
                 return PlanCommandResult.Fail(blocked);
             }
 
-            plan.Description = model.Description;
-            plan.DurationDays = model.DurationDays;
-            plan.Price = model.Price;
+            _mapper.Map(model, plan);
             plan.UpdatedAt = DateTime.Now;
 
             _plans.Update(plan);
@@ -92,17 +93,6 @@ namespace Assinment_MVC3.Services
             }
 
             return null;
-        }
-
-        private static UpdatePlanViewModel ToForm(Plan plan)
-        {
-            return new UpdatePlanViewModel
-            {
-                Name = plan.Name,
-                Description = plan.Description,
-                DurationDays = plan.DurationDays,
-                Price = plan.Price
-            };
         }
     }
 }

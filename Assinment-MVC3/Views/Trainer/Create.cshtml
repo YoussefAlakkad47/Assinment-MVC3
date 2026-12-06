@@ -1,0 +1,97 @@
+@model CreateTrainerViewModel
+@{
+    ViewData["Title"] = "Add trainer";
+    ViewData["Breadcrumb"] = "Trainers";
+}
+
+<div class="page-head">
+    <h1 class="page-title">Add trainer</h1>
+    <p class="page-sub">The hire date is set to today automatically.</p>
+</div>
+
+<form asp-action="Create" method="post" class="card-r form-card form-wide">
+    <div asp-validation-summary="ModelOnly"></div>
+
+    <div class="form-block">
+        <h2>Personal info</h2>
+        <p class="block-note">Email and phone must be unique.</p>
+        <div class="form-grid">
+            <div class="field full">
+                <label asp-for="Name"></label>
+                <input asp-for="Name" class="input-r" placeholder="e.g. Mona Adel" />
+                <span asp-validation-for="Name"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Email"></label>
+                <input asp-for="Email" class="input-r" placeholder="name@example.com" />
+                <span asp-validation-for="Email"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Phone"></label>
+                <input asp-for="Phone" class="input-r" placeholder="01xxxxxxxx" />
+                <span asp-validation-for="Phone"></span>
+            </div>
+            <div class="field">
+                <label asp-for="DateOfBirth"></label>
+                <input asp-for="DateOfBirth" class="input-r" />
+                <span asp-validation-for="DateOfBirth"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Gender"></label>
+                <div class="choice-row">
+                    <label class="choice">
+                        <input asp-for="Gender" type="radio" value="Male" />
+                        <i class="bi bi-gender-male"></i> Male
+                    </label>
+                    <label class="choice">
+                        <input asp-for="Gender" type="radio" value="Female" />
+                        <i class="bi bi-gender-female"></i> Female
+                    </label>
+                </div>
+                <span asp-validation-for="Gender"></span>
+            </div>
+            <div class="field full">
+                <label asp-for="Specialty"></label>
+                <select asp-for="Specialty" class="input-r">
+                    <option value="">Choose a specialty</option>
+                    @foreach (var specialty in Enum.GetValues<Specialty>())
+                    {
+                        <option value="@specialty">@specialty</option>
+                    }
+                </select>
+                <span asp-validation-for="Specialty"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-block">
+        <h2>Address</h2>
+        <p class="block-note">Letters, numbers and spaces only.</p>
+        <div class="address-grid">
+            <div class="field">
+                <label asp-for="BuildingNumber"></label>
+                <input asp-for="BuildingNumber" class="input-r" />
+                <span asp-validation-for="BuildingNumber"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Street"></label>
+                <input asp-for="Street" class="input-r" />
+                <span asp-validation-for="Street"></span>
+            </div>
+            <div class="field">
+                <label asp-for="City"></label>
+                <input asp-for="City" class="input-r" />
+                <span asp-validation-for="City"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <a class="btn-r btn-ghost-r" asp-action="Index">Cancel</a>
+        <button type="submit" class="btn-r btn-primary-r"><i class="bi bi-check2"></i> Save trainer</button>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

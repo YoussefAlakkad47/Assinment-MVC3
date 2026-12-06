@@ -1,0 +1,74 @@
+@model IEnumerable<MemberViewModel>
+@{
+    ViewData["Title"] = "Members";
+    var count = Model.Count();
+}
+
+<partial name="_Toasts" />
+
+<div class="page-head split">
+    <div>
+        <h1 class="page-title">Members</h1>
+        <p class="page-sub">Everyone registered at the gym. Open a member to see their current plan.</p>
+    </div>
+    <div class="head-actions">
+        <a class="btn-r btn-outline-r" asp-controller="Membership" asp-action="Create"><i class="bi bi-card-checklist"></i> New membership</a>
+        <a class="btn-r btn-primary-r" asp-action="Create"><i class="bi bi-person-plus"></i> Add member</a>
+    </div>
+</div>
+
+<div class="table-card">
+    <div class="table-toolbar">
+        <label class="search-r">
+            <i class="bi bi-search"></i>
+            <input type="search" placeholder="Search by name or phone" data-list-search="#member-list" />
+        </label>
+        <span class="count-r" data-list-count="#member-list" data-noun="member">@count @(count == 1 ? "member" : "members")</span>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="empty">
+            <div class="empty-icon"><i class="bi bi-people"></i></div>
+            <h3>No members found</h3>
+        </div>
+    }
+    else
+    {
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Member</th>
+                    <th>Phone</th>
+                    <th>Gender</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody id="member-list">
+                @foreach (var member in Model)
+                {
+                    <tr data-search="@member.Name @member.Email @member.Phone">
+                        <td>
+                            <div class="person">
+                                <span class="avatar"><i class="bi bi-person"></i></span>
+                                <div>
+                                    <a class="name-link" asp-action="Details" asp-route-id="@member.Id">@member.Name</a>
+                                    <div class="muted">@member.Email</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>@member.Phone</td>
+                        <td>@member.Gender</td>
+                        <td>
+                            <div class="row-actions">
+                                <a class="icon-btn" asp-action="Details" asp-route-id="@member.Id" aria-label="Details"><i class="bi bi-eye"></i></a>
+                                <a class="icon-btn" asp-action="Edit" asp-route-id="@member.Id" aria-label="Edit"><i class="bi bi-pencil"></i></a>
+                                <a class="icon-btn" asp-action="Delete" asp-route-id="@member.Id" aria-label="Delete"><i class="bi bi-trash"></i></a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

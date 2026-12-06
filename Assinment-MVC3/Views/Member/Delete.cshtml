@@ -1,0 +1,33 @@
+@model DeleteMemberViewModel
+@{
+    ViewData["Title"] = "Delete member";
+    ViewData["Breadcrumb"] = "Members";
+}
+
+<partial name="_Toasts" />
+
+<div class="card-r confirm-card">
+    <div class="confirm-icon"><i class="bi bi-trash"></i></div>
+    <h1>Delete this member?</h1>
+    <p class="page-sub">This can't be undone.</p>
+
+    <div class="confirm-person">
+        <span class="avatar"><i class="bi bi-person"></i></span>
+        <div>
+            <strong>@Model.Name</strong>
+            <span>@(string.IsNullOrEmpty(Model.PlanName) ? Model.Email : $"{Model.PlanName} · {Model.Email}")</span>
+        </div>
+    </div>
+
+    <div class="callout">
+        <i class="bi bi-info-circle"></i>
+        <div>A member with an <strong>active membership</strong> can't be removed.</div>
+    </div>
+
+    <div class="form-actions confirm-actions">
+        <a class="btn-r btn-outline-r" asp-action="Index">Keep member</a>
+        <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+            <button type="submit" class="btn-r btn-danger-r"><i class="bi bi-trash"></i> Delete</button>
+        </form>
+    </div>
+</div>

@@ -1,6 +1,8 @@
 using Assinment_MVC3.Data;
+using Assinment_MVC3.Mappings;
 using Assinment_MVC3.Repositories;
 using Assinment_MVC3.Services;
+using AutoMapper;
 using Microsoft.EntityFrameworkCore;
 
 namespace Assinment_MVC3
@@ -19,8 +21,14 @@ namespace Assinment_MVC3
             builder.Services.AddDbContext<GymDbContext>(options =>
                 options.UseSqlServer(connectionString));
 
+            builder.Services.AddAutoMapper(typeof(GymProfile));
+
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
             builder.Services.AddScoped<IPlanService, PlanService>();
+            builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+            builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
+            builder.Services.AddScoped<ITrainerService, TrainerService>();
 
             var app = builder.Build();
 
