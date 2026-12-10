@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · Route Gym</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/bootstrap-icons/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/route.css" asp-append-version="true" />
+</head>
+<body class="auth-body">
+    <div class="auth-split">
+        <section class="auth-side">
+            <a class="brand" asp-controller="Account" asp-action="Login">
+                <span class="brand-mark">R</span>
+                <span class="brand-text">
+                    <span class="brand-name">ROUTE</span>
+                    <span class="brand-sub">Gym Management</span>
+                </span>
+            </a>
+            <div class="auth-copy">
+                <h1>Run your gym from one place.</h1>
+                <p>Members, trainers, plans and sessions — for the gym staff only.</p>
+                <ul>
+                    <li><i class="bi bi-people"></i> Members &amp; memberships</li>
+                    <li><i class="bi bi-calendar-week"></i> Trainers &amp; sessions</li>
+                    <li><i class="bi bi-bar-chart"></i> Live dashboard</li>
+                </ul>
+            </div>
+            <div class="sidebar-foot">
+                <span class="track-chip">.NET Track</span>
+                <span>Route Academy</span>
+            </div>
+        </section>
+        <section class="auth-main">
+            @RenderBody()
+        </section>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,8 +1,10 @@
 using Assinment_MVC3.Data;
 using Assinment_MVC3.Mappings;
+using Assinment_MVC3.Models;
 using Assinment_MVC3.Repositories;
 using Assinment_MVC3.Services;
 using AutoMapper;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace Assinment_MVC3
@@ -21,10 +23,41 @@ namespace Assinment_MVC3
             builder.Services.AddDbContext<GymDbContext>(options =>
                 options.UseSqlServer(connectionString));
 
+            builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
+                {
+                    options.Password.RequiredLength = 6;
+                    options.Password.RequireDigit = true;
+                    options.Password.RequireLowercase = true;
+                    options.Password.RequireUppercase = true;
+                    options.Password.RequireNonAlphanumeric = true;
+                    options.Lockout.MaxFailedAccessAttempts = 5;
+                    options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5);
+                    options.Lockout.AllowedForNewUsers = true;
+                    options.User.RequireUniqueEmail = true;
+                    options.SignIn.RequireConfirmedAccount = false;
+                })
+                .AddEntityFrameworkStores<GymDbContext>()
+                .AddDefaultTokenProviders();
+
+            builder.Services.Configure<DataProtectionTokenProviderOptions>(options =>
+            {
+                options.TokenLifespan = TimeSpan.FromHours(2);
+            });
+
+            builder.Services.ConfigureApplicationCookie(options =>
+            {
+                options.LoginPath = "/Account/Login";
+                options.AccessDeniedPath = "/Account/AccessDenied";
+            });
+
+            builder.Services.Configure<MailSettings>(builder.Configuration.GetSection("MailSettings"));
+
             builder.Services.AddAutoMapper(typeof(GymProfile));
 
             builder.Services.AddScoped<IAttachmentService, AttachmentService>();
             builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+            builder.Services.AddScoped<IAnalyticsService, AnalyticsService>();
+            builder.Services.AddScoped<IMailService, MailService>();
 
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
             builder.Services.AddScoped<IPlanService, PlanService>();
@@ -49,6 +82,7 @@ namespace Assinment_MVC3
             app.UseStaticFiles();
             app.UseRouting();
 
+            app.UseAuthentication();
             app.UseAuthorization();
 
             app.MapStaticAssets();
@@ -61,6 +95,7 @@ namespace Assinment_MVC3
             {
                 var context = scope.ServiceProvider.GetRequiredService<GymDbContext>();
                 context.Database.Migrate();
+                IdentitySeeder.SeedAsync(scope.ServiceProvider).GetAwaiter().GetResult();
             }
 
             app.Run();

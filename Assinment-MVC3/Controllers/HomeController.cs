@@ -1,14 +1,25 @@
 using Assinment_MVC3.Models;
+using Assinment_MVC3.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 
 namespace Assinment_MVC3.Controllers
 {
+    [Authorize]
     public class HomeController : Controller
     {
-        public IActionResult Index()
+        private readonly IAnalyticsService _analytics;
+
+        public HomeController(IAnalyticsService analytics)
         {
-            return View();
+            _analytics = analytics;
+        }
+
+        public async Task<IActionResult> Index()
+        {
+            ViewData["Title"] = "Dashboard";
+            return View(await _analytics.GetAsync());
         }
 
         public IActionResult Privacy()
@@ -16,6 +27,7 @@ namespace Assinment_MVC3.Controllers
             return View();
         }
 
+        [AllowAnonymous]
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
         {

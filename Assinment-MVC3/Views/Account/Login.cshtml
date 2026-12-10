@@ -1,0 +1,35 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+    Layout = "_AuthLayout";
+}
+
+<partial name="_Toasts" />
+
+<div class="auth-card">
+    <span class="auth-icon"><i class="bi bi-box-arrow-in-right"></i></span>
+    <h1>Welcome back</h1>
+    <p class="auth-lead">Sign in with your staff account to manage the gym.</p>
+    <div asp-validation-summary="ModelOnly"></div>
+    <form asp-action="Login" method="post">
+        <input type="hidden" asp-for="ReturnUrl" />
+        <div class="field">
+            <label asp-for="Email"></label>
+            <input asp-for="Email" class="input-r" placeholder="name@gym.com" autocomplete="username" />
+            <span asp-validation-for="Email"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Password"></label>
+            <input asp-for="Password" class="input-r" autocomplete="current-password" />
+            <span asp-validation-for="Password"></span>
+        </div>
+        <div class="auth-row">
+            <label class="check-line">
+                <input asp-for="RememberMe" />
+                <span>Remember me</span>
+            </label>
+            <a asp-action="ForgetPassword">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn-r btn-primary-r auth-submit"><i class="bi bi-box-arrow-in-right"></i> Login</button>
+    </form>
+</div>

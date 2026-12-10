@@ -1,10 +1,12 @@
 using Assinment_MVC3.Models;
 using Assinment_MVC3.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace Assinment_MVC3.Controllers
 {
+    [Authorize]
     public class MembershipController : Controller
     {
         private readonly IMembershipService _memberships;

@@ -1,8 +1,82 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    var name = User.Identity?.Name ?? "there";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="hero-dash">
+    <div>
+        <h1>Welcome back, @name <span aria-hidden="true">👋</span></h1>
+        <p>Here is what is happening in the gym today.</p>
+    </div>
+    <div class="hero-actions">
+        <a class="btn-r hero-solid" asp-controller="Member" asp-action="Create"><i class="bi bi-person-plus"></i> Add member</a>
+        <a class="btn-r hero-ghost" asp-controller="Membership" asp-action="Create"><i class="bi bi-card-checklist"></i> New membership</a>
+    </div>
+</div>
+
+<div class="kpi-grid">
+    <article class="card-r kpi-card">
+        <span class="kpi-icon blue"><i class="bi bi-people"></i></span>
+        <div><strong>@Model.TotalMembers</strong><span>Total members</span></div>
+    </article>
+    <article class="card-r kpi-card">
+        <span class="kpi-icon green"><i class="bi bi-person-check"></i></span>
+        <div><strong>@Model.ActiveMembers</strong><span>Active members</span></div>
+    </article>
+    <article class="card-r kpi-card">
+        <span class="kpi-icon blue"><i class="bi bi-person-badge"></i></span>
+        <div><strong>@Model.Trainers</strong><span>Trainers</span></div>
+    </article>
+    <article class="card-r kpi-card">
+        <span class="kpi-icon blue"><i class="bi bi-calendar-plus"></i></span>
+        <div><strong>@Model.UpcomingSessions</strong><span>Upcoming sessions</span></div>
+    </article>
+    <article class="card-r kpi-card">
+        <span class="kpi-icon amber"><i class="bi bi-lightning-charge"></i></span>
+        <div><strong>@Model.OngoingSessions</strong><span>Ongoing sessions</span></div>
+    </article>
+    <article class="card-r kpi-card">
+        <span class="kpi-icon mute"><i class="bi bi-calendar-check"></i></span>
+        <div><strong>@Model.CompletedSessions</strong><span>Completed sessions</span></div>
+    </article>
+</div>
+
+<div class="dash-grid">
+    <section class="card-r dash-panel">
+        <div class="panel-head">
+            <h2>Sessions</h2>
+            <span>@Model.SessionTotal total</span>
+        </div>
+        <div class="stack-bar" aria-hidden="true">
+            <span class="up" style="width:@Model.UpcomingShare%"></span>
+            <span class="on" style="width:@Model.OngoingShare%"></span>
+            <span class="done" style="width:@Model.CompletedShare%"></span>
+        </div>
+        <ul class="legend">
+            <li><i class="dot up"></i> Upcoming <strong>@Model.UpcomingSessions</strong></li>
+            <li><i class="dot on"></i> Ongoing <strong>@Model.OngoingSessions</strong></li>
+            <li><i class="dot done"></i> Completed <strong>@Model.CompletedSessions</strong></li>
+        </ul>
+    </section>
+
+    <section class="card-r dash-panel">
+        <div class="panel-head">
+            <h2>Membership coverage</h2>
+            <span>@Model.ActivePlans active plans</span>
+        </div>
+        <div class="coverage">
+            <div class="ring" style="--pct:@Model.CoveragePercent">
+                <strong>@Model.CoveragePercent%</strong>
+                <span>active</span>
+            </div>
+            <p>@Model.ActiveMembers of @Model.TotalMembers members have a membership running today.</p>
+        </div>
+        <div class="quick-links">
+            <a asp-controller="Member" asp-action="Index"><i class="bi bi-people"></i> Members</a>
+            <a asp-controller="Trainer" asp-action="Index"><i class="bi bi-person-badge"></i> Trainers</a>
+            <a asp-controller="Plan" asp-action="Index"><i class="bi bi-tags"></i> Plans</a>
+            <a asp-controller="Membership" asp-action="Index"><i class="bi bi-card-checklist"></i> Memberships</a>
+        </div>
+    </section>
 </div>

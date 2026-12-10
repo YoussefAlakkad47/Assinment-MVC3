@@ -1,0 +1,15 @@
+@{
+    ViewData["Title"] = "Check your inbox";
+    Layout = "_AuthLayout";
+}
+
+<div class="auth-card">
+    <span class="auth-icon ok"><i class="bi bi-envelope-check"></i></span>
+    <h1>Check your inbox</h1>
+    <p class="auth-lead">If this email belongs to a staff account, we've sent a link to reset the password.</p>
+    <div class="inbox-note">
+        <i class="bi bi-clock"></i>
+        <p>The link works <strong>one time</strong> and expires in <strong>2 hours</strong>. Didn't get it? Check the spam folder.</p>
+    </div>
+    <a class="auth-back" asp-action="Login"><i class="bi bi-arrow-left"></i> Back to login</a>
+</div>
